@@ -15,7 +15,7 @@ controllers:
       main:
         image:
           repository: quay.io/invidious/invidious
-          tag: "2026.11.29-577e6e6"
+          tag: "2026.12.01-f8d2e65"
           pullPolicy: IfNotPresent
         env:
           INVIDIOUS_CONFIG: |
