@@ -62,7 +62,7 @@ extraVolumeMounts:
 # Tube Archivist Plex integration — https://github.com/tubearchivist/tubearchivist-plex
 extraInitContainers:
 - name: tubearchivist-plex
-  image: alpine:3.24
+  image: alpine:3.25
   imagePullPolicy: IfNotPresent
   command: ["/bin/sh", "/install/install.sh"]
   env:
