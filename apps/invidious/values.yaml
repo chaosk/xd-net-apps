@@ -125,7 +125,9 @@ controllers:
             memory: 256Mi
           limits:
             cpu: "1"
-            memory: 1Gi
+            # Idles near 150Mi, but the hourly PO token refresh (jsdom) can spike past 1Gi
+            # within a minute; 1Gi OOM-killed it three times on 2026-12-11.
+            memory: 2Gi
 service:
   # Only the Invidious web Service is rendered by the chart (kept named `invidious`). A second chart
   # Service would suffix both to invidious-main / invidious-companion and break the HTTPRoute
