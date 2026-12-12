@@ -18,18 +18,18 @@ controllers:
       # Matches Marian's chart: time for due Discord jobs to drain at shutdown.
       terminationGracePeriodSeconds: 60
       topologySpreadConstraints:
-        - maxSkew: 1
-          topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: ScheduleAnyway
-          labelSelector:
-            matchLabels:
-              app.kubernetes.io/name: marian
-              app.kubernetes.io/instance: marian
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: marian
+            app.kubernetes.io/instance: marian
     containers:
       main:
         image:
           repository: ghcr.io/chaosk/marian
-          tag: "0.14.6"
+          tag: "0.14.7"
           pullPolicy: IfNotPresent
         env:
           TZ: UTC
