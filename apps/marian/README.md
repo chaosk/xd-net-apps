@@ -1,6 +1,6 @@
 # Marian
 
-[Marian](https://github.com/chaosk/marian) Discord scheduler (`ghcr.io/chaosk/marian`). One process opens the Discord gateway outbound and serves the dashboard. The live database is CloudNativePG cluster **`marian-db`**. The old SQLite file stays on the Synology PVC at `/data/marian.db` so it can be copied off. Do not scale past one replica.
+[Marian](https://github.com/chaosk/marian) Discord scheduler (`ghcr.io/chaosk/marian`). Two replicas serve the dashboard. The one holding Marian's Postgres advisory lock (the leader) also opens the Discord gateway outbound and runs the task worker; the other takes over within about 10 seconds when it stops. Rollouts are rolling updates (`maxSurge: 1`, `maxUnavailable: 0`), and a PodDisruptionBudget keeps one pod up through node drains. The database is CloudNativePG cluster **`marian-db`**.
 
 ## Access
 
@@ -11,11 +11,10 @@
 
 | File | Purpose |
 |------|---------|
-| `kustomization.yaml` | Namespace, SQLite PVC, CNPG cluster, Pangolin HTTPRoute, Helm chart. |
-| `pvc.yaml` | Old SQLite file on StorageClass `synology` (1Gi), kept for a copy. |
+| `kustomization.yaml` | Namespace, CNPG cluster, Pangolin HTTPRoute, Helm chart. |
 | `postgres.yaml` | CNPG cluster `marian-db` on `local-path`. |
 | `backup.yaml` | Barman backups of `marian-db` to Garage. |
-| `values.yaml` | Image, probes, `/data` mount, public URL, `DATABASE_URL`. |
+| `values.yaml` | Image, replicas, rolling update, probes, public URL, `DATABASE_URL`. |
 | `httproute-pangolin.yaml` | **`marian.ecksd.ee`** only; **`pangolin-operator/site-ref: xd-net`**. |
 
 ## Secrets

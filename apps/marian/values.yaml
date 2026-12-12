@@ -1,10 +1,30 @@
 # bjw-s app-template — https://bjw-s-labs.github.io/helm-charts/docs/app-template/
 # Marian — https://github.com/chaosk/marian
-# One process owns the Discord gateway. Keep a single replica and Recreate.
-# /data still holds the old SQLite file for a one-off copy. The live database is Postgres.
+# Every pod serves the web. One at a time, the leader, holds a Postgres advisory
+# lock and runs the Discord bot, the task worker and Discord jobs; another pod
+# takes over within about 10 seconds when it stops. During a rolling update the
+# old version runs against the migrated database, so a release whose migrations
+# the previous version can't run with needs a one-off switch to Recreate.
 controllers:
   main:
-    strategy: Recreate
+    replicas: 2
+    strategy: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    podDisruptionBudget:
+      minAvailable: 1
+    pod:
+      # Matches Marian's chart: time for due Discord jobs to drain at shutdown.
+      terminationGracePeriodSeconds: 60
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: marian
+              app.kubernetes.io/instance: marian
     containers:
       main:
         image:
@@ -50,6 +70,17 @@ controllers:
                 name: marian
                 key: GOOGLE_CLIENT_SECRET
         probes:
+          # Migrations run before the listener binds, so a slow one gets five
+          # minutes before the liveness probe can restart the pod.
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz
+                port: 8080
+              periodSeconds: 10
+              failureThreshold: 30
           liveness:
             enabled: true
             custom: true
@@ -87,11 +118,6 @@ service:
       http:
         port: 8080
 persistence:
-  data:
-    enabled: true
-    existingClaim: marian-data
-    globalMounts:
-    - path: /data
   tmp:
     type: emptyDir
     globalMounts:
