@@ -11,11 +11,11 @@ spec:
       parameters:
         barmanObjectName: garage
         # A new name per PostgreSQL major: pg_upgrade starts a new system ID and timeline 1,
-        # and the plugin doesn't keep them apart. PostgreSQL 16 backups stay under immich-db.
-        serverName: immich-db-pg18
+        # and the plugin doesn't keep them apart. Older majors stay under immich-db (16) and immich-db-pg18.
+        serverName: immich-db-pg19
   # CNPG's standard image ships pgvector; VectorChord comes from pgsty's fork (what Immich v4 uses)
   # as an image volume extension. Keep both on the same PostgreSQL major and Debian release.
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-bookworm
   storage:
     storageClass: local-path
     size: 20Gi
@@ -32,7 +32,7 @@ spec:
     extensions:
       - name: vchord
         image:
-          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
   bootstrap:
     initdb:
       database: immich
