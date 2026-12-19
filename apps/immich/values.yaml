@@ -58,7 +58,7 @@ machine-learning:
         main:
           image:
             repository: ghcr.io/immich-app/immich-machine-learning
-            tag: v3.4.3-openvino
+            tag: v4.0.0-openvino
           resources:
             requests:
               cpu: 100m
@@ -72,7 +72,7 @@ controllers:
     containers:
       main:
         image:
-          tag: v3.4.3
+          tag: v4.0.0
         env:
           DB_HOSTNAME:
             valueFrom:
