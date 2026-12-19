@@ -21,6 +21,11 @@ server:
   serviceMonitor:
     main:
       enabled: false
+  # v4 recommends /cache on fast local storage for re-downloadable data (reverse geocoding first).
+  persistence:
+    cache:
+      enabled: true
+      type: emptyDir
   controllers:
     main:
       # Single GPU node (xd-w-1): RollingUpdate needs 2× GPU+CPU briefly and stays Pending.
@@ -53,7 +58,7 @@ machine-learning:
         main:
           image:
             repository: ghcr.io/immich-app/immich-machine-learning
-            tag: v3.4.3-openvino
+            tag: v4.0.0-openvino
           resources:
             requests:
               cpu: 100m
@@ -67,7 +72,7 @@ controllers:
     containers:
       main:
         image:
-          tag: v3.4.3
+          tag: v4.0.0
         env:
           DB_HOSTNAME:
             valueFrom:

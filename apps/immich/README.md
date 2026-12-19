@@ -39,7 +39,7 @@ Plex, server transcoding, and ML share GPU capacity on the same node.
 kubectl kustomize "$HOME/Projects/xd-net-apps/apps/immich" --enable-helm | kubectl apply -f -
 ```
 
-**Argo CD Image Updater** tracks `ghcr.io/immich-app/immich-server` and matching **`v3.x.y-openvino`** ML tags in `apps/argocd-image-updater/image-updater.yaml`.
+**Argo CD Image Updater** tracks `ghcr.io/immich-app/immich-server` and matching **`v4.x.y-openvino`** ML tags in `apps/argocd-image-updater/image-updater.yaml`.
 
 Helm chart version is pinned in **`kustomization.yaml`**; bump when [immich-charts](https://github.com/immich-app/immich-charts/releases) requires it.
 
