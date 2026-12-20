@@ -359,6 +359,8 @@ spec:
           commonUpdateSettings:
             updateStrategy: newest-build
             allowTags: "regexp:^v1\\.[0-9]+\\.[0-9]+(-ls[0-9]+)?$"
+            # ls188 shipped with an empty /app (linuxserver/docker-speedtest-tracker#83).
+            ignoreTags: ["v1.15.3-ls188"]
           manifestTargets:
             helm:
               name: controllers.main.containers.main.image.repository
