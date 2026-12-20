@@ -1,0 +1,204 @@
+# bjw-s app-template — https://bjw-s-labs.github.io/helm-charts/docs/app-template/
+# LOTS — https://github.com/chaosk/lots (SELF-HOSTING.md is the reference for every setting)
+# LOTS runs as one server: each live game belongs to one process, so there is a single
+# replica and updates use Recreate. LiveKit ("voice") carries sound and pictures.
+controllers:
+  main:
+    forceRename: lots
+    replicas: 1
+    strategy: Recreate
+    containers:
+      main:
+        image:
+          repository: ghcr.io/chaosk/lots
+          tag: "0.1.0"
+          pullPolicy: IfNotPresent
+        env:
+          LOTS_LISTEN: 0.0.0.0:4000
+          LOTS_PUBLIC_URL: https://lots.ecksd.ee
+          LOTS_MAIL_FROM: "LOTS <lots@ecksd.ee>"
+          # Pangolin's newt pod opens the connection to this pod and passes the client
+          # address in X-Forwarded-For, so trust the pod network only.
+          LOTS_TRUSTED_PROXIES: 10.244.0.0/16
+          LOTS_LIVEKIT_URL: wss://lots-voice.ecksd.ee
+          # In-cluster API; LOTS also reads LiveKit's traffic counters on port 6789 of this host.
+          LOTS_LIVEKIT_API: http://lots-voice.lots.svc.cluster.local:7880
+          LOTS_LIVEKIT_KEY: lots
+          DATABASE_URL:
+            valueFrom:
+              secretKeyRef:
+                name: lots
+                key: DATABASE_URL
+          LOTS_SMTP_URL:
+            valueFrom:
+              secretKeyRef:
+                name: lots
+                key: LOTS_SMTP_URL
+          LOTS_DISCORD_CLIENT_ID:
+            valueFrom:
+              secretKeyRef:
+                name: lots
+                key: LOTS_DISCORD_CLIENT_ID
+          LOTS_DISCORD_CLIENT_SECRET:
+            valueFrom:
+              secretKeyRef:
+                name: lots
+                key: LOTS_DISCORD_CLIENT_SECRET
+          LOTS_LIVEKIT_SECRET:
+            valueFrom:
+              secretKeyRef:
+                name: lots
+                key: LOTS_LIVEKIT_SECRET
+        probes:
+          # Migrations run before the listener binds.
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz
+                port: 4000
+              periodSeconds: 10
+              failureThreshold: 30
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz
+                port: 4000
+              periodSeconds: 20
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /readyz
+                port: 4000
+              periodSeconds: 10
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            memory: 512Mi
+  voice:
+    replicas: 1
+    strategy: Recreate
+    containers:
+      main:
+        image:
+          # Same version as LOTS's compose.yaml.
+          repository: docker.io/livekit/livekit-server
+          tag: v1.14.1
+          pullPolicy: IfNotPresent
+        args:
+          - --config
+          - /etc/livekit/livekit.yaml
+        env:
+          # The Pangolin edge's public IP (xd-net pangolin-edge output public_ip): LiveKit
+          # advertises it to browsers, which send media to its TCP 7881 / UDP 7882.
+          NODE_IP: 92.5.41.8
+          LIVEKIT_KEYS:
+            valueFrom:
+              secretKeyRef:
+                name: lots
+                key: LIVEKIT_KEYS
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 7880
+              periodSeconds: 20
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 7880
+              periodSeconds: 10
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            memory: 1Gi
+service:
+  main:
+    forceRename: lots
+    controller: main
+    ports:
+      http:
+        port: 4000
+  voice:
+    controller: voice
+    ports:
+      http:
+        port: 7880
+      rtc-tcp:
+        port: 7881
+        protocol: TCP
+      rtc-udp:
+        port: 7882
+        protocol: UDP
+      counters:
+        port: 6789
+configMaps:
+  livekit:
+    data:
+      # From LOTS's voice/livekit.yaml; keys, secret and NODE_IP come from the environment.
+      livekit.yaml: |
+        port: 7880
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+          use_external_ip: false
+        room:
+          auto_create: false
+          enable_remote_unmute: false
+        token_revocation:
+          enabled: true
+          ttl: 10m
+        logging:
+          level: warn
+        prometheus_port: 6789
+persistence:
+  tmp:
+    type: emptyDir
+    advancedMounts:
+      main:
+        main:
+        - path: /tmp
+  livekit-config:
+    type: configMap
+    identifier: livekit
+    advancedMounts:
+      voice:
+        main:
+        - path: /etc/livekit
+          readOnly: true
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile:
+      type: RuntimeDefault

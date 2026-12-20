@@ -1,0 +1,35 @@
+# LiveKit media ports, opened on the Pangolin edge (xd-net pangolin-edge raw_tcp_ports /
+# raw_udp_ports). Browsers reach LiveKit at the edge IP that LiveKit advertises (NODE_IP).
+apiVersion: pangolin.home-operations.com/v1alpha1
+kind: PublicResource
+metadata:
+  name: lots-voice-tcp
+  namespace: lots
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+spec:
+  name: lots-voice-tcp
+  siteRef: xd-net
+  protocol: tcp
+  proxyPort: 7881
+  enabled: true
+  targets:
+    - hostname: lots-voice.lots.svc.cluster.local
+      port: 7881
+---
+apiVersion: pangolin.home-operations.com/v1alpha1
+kind: PublicResource
+metadata:
+  name: lots-voice-udp
+  namespace: lots
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+spec:
+  name: lots-voice-udp
+  siteRef: xd-net
+  protocol: udp
+  proxyPort: 7882
+  enabled: true
+  targets:
+    - hostname: lots-voice.lots.svc.cluster.local
+      port: 7882

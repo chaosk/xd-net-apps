@@ -69,6 +69,8 @@ Commit ciphertext only.
 | `mealie.yaml` | `mealie` | `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` for Mealie Authentik OIDC (`mealie`). |
 | `marian-db.yaml` | `marian` | CNPG bootstrap (`marian-db`, keys `username`, `password`; owner/database `marian` in `apps/marian/postgres.yaml`). |
 | `marian.yaml` | `marian` | `DATABASE_URL` (password must match `marian-db`), Discord bot token and OAuth client, plus Google Calendar OAuth (`marian`, keys `DATABASE_URL`, `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`). See `apps/marian/README.md`. |
+| `lots-db.yaml` | `lots` | CNPG bootstrap (`lots-db`, keys `username`, `password`; owner/database `lots` in `apps/lots/postgres.yaml`). |
+| `lots.yaml` | `lots` | `DATABASE_URL` (password must match `lots-db`), SMTP, optional Discord sign-in, and the LiveKit secret (`lots`, keys `DATABASE_URL`, `LOTS_SMTP_URL`, `LOTS_DISCORD_CLIENT_ID`, `LOTS_DISCORD_CLIENT_SECRET`, `LOTS_LIVEKIT_SECRET`, `LIVEKIT_KEYS`). See `apps/lots/README.md`. |
 | `grafana-admin.yaml` | `monitoring` | Grafana admin login + signing key (`grafana-admin`: `admin-user`, `admin-password`, `secret-key`) for kube-prometheus-stack. See `apps/monitoring/README.md`. |
 | `grafana-oidc.yaml` | `monitoring` | Authentik Generic OAuth (`grafana-oidc`, keys `client_id`, `client_secret`). See `apps/monitoring/README.md`. |
 | `home-assistant.yaml` | `home-assistant` | Authentik OIDC for [hass-oidc-auth](https://github.com/christiaangoossens/hass-oidc-auth) (`OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`). See `apps/home-assistant/README.md`. |

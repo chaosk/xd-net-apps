@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: lots
+
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - backup.yaml
+  - httproute-pangolin.yaml
+  - publicresource-voice.yaml
+
+helmCharts:
+  - name: app-template
+    repo: https://bjw-s-labs.github.io/helm-charts/
+    version: 5.3.0
+    releaseName: lots
+    namespace: lots
+    valuesFile: values.yaml
