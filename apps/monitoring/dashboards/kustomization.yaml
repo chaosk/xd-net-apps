@@ -77,3 +77,11 @@ configMapGenerator:
         grafana_dashboard: "1"
       annotations:
         grafana/folder: Apps
+  - name: grafana-dashboard-lots
+    files:
+      - lots.json
+    options:
+      labels:
+        grafana_dashboard: "1"
+      annotations:
+        grafana/folder: Apps

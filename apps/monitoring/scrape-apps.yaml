@@ -78,3 +78,23 @@ spec:
       path: /prometheus
       interval: 5m
       scrapeTimeout: 10s
+# LiveKit (LOTS voice) serves Prometheus metrics on Service port "counters" (6789);
+# LOTS reads the same endpoint for its traffic counters.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: lots-voice
+  labels:
+    release: kube-prometheus-stack
+spec:
+  namespaceSelector:
+    matchNames:
+      - lots
+  selector:
+    matchLabels:
+      app.kubernetes.io/service: lots-voice
+  endpoints:
+    - port: counters
+      path: /metrics
+      interval: 30s
+---
