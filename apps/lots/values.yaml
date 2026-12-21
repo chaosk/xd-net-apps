@@ -11,7 +11,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/chaosk/lots
-          tag: "0.1.0"
+          tag: "0.2.0"
           pullPolicy: IfNotPresent
         env:
           LOTS_LISTEN: 0.0.0.0:4000
@@ -107,8 +107,8 @@ controllers:
           tag: v1.14.1
           pullPolicy: IfNotPresent
         args:
-          - --config
-          - /etc/livekit/livekit.yaml
+        - --config
+        - /etc/livekit/livekit.yaml
         env:
           # The Pangolin edge's public IP (xd-net pangolin-edge output public_ip): LiveKit
           # advertises it to browsers, which send media to its TCP 7881 / UDP 7882.
