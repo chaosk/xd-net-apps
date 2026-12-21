@@ -24,6 +24,14 @@ controllers:
           # In-cluster API; LOTS also reads LiveKit's traffic counters on port 6789 of this host.
           LOTS_LIVEKIT_API: http://lots-voice.lots.svc.cluster.local:7880
           LOTS_LIVEKIT_KEY: lots
+          # Logs, traces and metrics arrived after 0.1.0 (chaosk/lots#25); 0.1.0 ignores these.
+          # One JSON object a line, for Loki. RUST_LOG is unset, so the level is info;
+          # RUST_LOG=debug adds each database query.
+          LOTS_LOG_FORMAT: json
+          # Traces go to {endpoint}/v1/traces.
+          OTEL_EXPORTER_OTLP_ENDPOINT: http://tempo.monitoring.svc.cluster.local:4318
+          # Full URL, used as given. Tempo takes no metrics; Prometheus's OTLP receiver does.
+          OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090/api/v1/otlp/v1/metrics
           DATABASE_URL:
             valueFrom:
               secretKeyRef:
