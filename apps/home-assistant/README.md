@@ -19,7 +19,7 @@ If HACS is missing after deploy, finish the HA onboarding wizard first, then res
 
 ## BamBuddy
 
-**[BamBuddy](https://github.com/maziggy/bambuddy)** runs as **`apps/bambuddy/`** (`https://bambuddy.net.ecksd.ee`). An init container installs **[hacs_bambuddy](https://github.com/Spegeli/hacs_bambuddy)** (**v2026.05.17**) into **`/config/custom_components/bambuddy`**.
+**[BamBuddy](https://github.com/maziggy/bambuddy)** runs as **`apps/bambuddy/`** (`https://bambuddy.net.ecksd.ee`). An init container installs **[hacs_bambuddy](https://github.com/Spegeli/hacs_bambuddy)** (**v2.2.0**) into **`/config/custom_components/bambuddy`**. 2.x needs a BamBuddy API key with **Read Status**, **Control Printer** and **Manage Maintenance**.
 
 **After both apps sync:**
 

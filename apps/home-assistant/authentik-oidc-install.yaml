@@ -16,7 +16,7 @@ data:
     set -eu
 
     CONFIG="/config"
-    OIDC_VERSION="v1.1.0"
+    OIDC_VERSION="v1.4.0"
     COMPONENT_DIR="$CONFIG/custom_components/auth_oidc"
     STAMP="$CONFIG/.hass-oidc-auth-version"
     MARKER="xd-net-authentik"

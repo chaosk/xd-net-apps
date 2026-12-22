@@ -11,7 +11,7 @@ data:
     set -eu
 
     CONFIG="/config"
-    BAMBUDDY_HA_VERSION="v2026.05.17"
+    BAMBUDDY_HA_VERSION="v2.2.0"
     COMPONENT_DIR="$CONFIG/custom_components/bambuddy"
     STAMP="$CONFIG/.bambuddy-ha-version"
 
