@@ -24,7 +24,6 @@ controllers:
           # In-cluster API; LOTS also reads LiveKit's traffic counters on port 6789 of this host.
           LOTS_LIVEKIT_API: http://lots-voice.lots.svc.cluster.local:7880
           LOTS_LIVEKIT_KEY: lots
-          # Logs, traces and metrics arrived after 0.1.0 (chaosk/lots#25); 0.1.0 ignores these.
           # One JSON object a line, for Loki. RUST_LOG is unset, so the level is info;
           # RUST_LOG=debug adds each database query.
           LOTS_LOG_FORMAT: json

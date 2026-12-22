@@ -58,7 +58,7 @@ Custom `ServiceMonitor` / `PodMonitor` resources must carry label **`release: ku
 | UniFi Poller | `apps/unpoller` PodMonitor | Pod port `tcp` (9130), path `/metrics` (default). Requires `secrets/unpoller.yaml`. |
 | PeaNUT | `apps/peanut` ServiceMonitor | `/api/v1/metrics` on Service `peanut:8080`. Enable Prometheus in PeaNUT UI; Synology NUT must allow the pod IP. |
 | Marian | OTLP push (no scrape) | Marian posts OTLP metrics once a minute to Prometheus's OTLP receiver (`enableOTLPReceiver`), `/api/v1/otlp/v1/metrics`. Set via `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` in `apps/marian/values.yaml`. `job` is `marian` (from `service.name`). |
-| LOTS | OTLP push (no scrape) | Same as Marian: LOTS posts OTLP metrics to `/api/v1/otlp/v1/metrics` (`OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` in `apps/lots/values.yaml`); `job` is `lots`. Needs a LOTS release after 0.1.0. |
+| LOTS | OTLP push (no scrape) | Same as Marian: LOTS posts OTLP metrics to `/api/v1/otlp/v1/metrics` (`OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` in `apps/lots/values.yaml`); `job` is `lots`. |
 | LiveKit (LOTS voice) | `scrape-apps.yaml` | `/metrics` on Service `lots-voice` port `counters` (6789). `job` is `lots-voice`. |
 
 Sonarr/Radarr expose `/metrics` only with app-side auth and are not scraped here.

@@ -37,7 +37,7 @@ LOTS trusts `X-Forwarded-For` only from the pod network (`LOTS_TRUSTED_PROXIES: 
 
 ## Logs, traces and metrics
 
-LOTS logs one JSON object a line (`LOTS_LOG_FORMAT: json`), which Alloy ships to Loki. The level is `info`; `RUST_LOG=debug` adds each database query. Spans go to Tempo over OTLP/HTTP at `http://tempo.monitoring.svc.cluster.local:4318` (`OTEL_EXPORTER_OTLP_ENDPOINT`). Metrics go to Prometheus's OTLP receiver (`OTEL_EXPORTER_OTLP_METRICS_ENDPOINT`, a full URL). These settings work only in releases after 0.1.0 ([chaosk/lots#25](https://github.com/chaosk/lots/pull/25)).
+LOTS logs one JSON object a line (`LOTS_LOG_FORMAT: json`), which Alloy ships to Loki. The level is `info`; `RUST_LOG=debug` adds each database query. Spans go to Tempo over OTLP/HTTP at `http://tempo.monitoring.svc.cluster.local:4318` (`OTEL_EXPORTER_OTLP_ENDPOINT`). Metrics go to Prometheus's OTLP receiver (`OTEL_EXPORTER_OTLP_METRICS_ENDPOINT`, a full URL).
 
 ## First admin
 
