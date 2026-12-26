@@ -65,6 +65,8 @@ After changing `values-pod-gateway.yaml` or the VPN secret:
 
 Routed pods use gateway dnsmasq (`172.16.0.1`). `cluster.local` queries must be forwarded to **CoreDNS**, not Gluetun/VPN DNS. Set **`DNS_LOCAL_SERVER`** in `values-pod-gateway.yaml` to your kube-dns ClusterIP, and **`FIREWALL_OUTBOUND_SUBNETS`** on Gluetun so the gateway can reach Service/Pod networks.
 
+`DNS_LOCAL_CIDRS` also forwards `local`. dnsmasq 2.93 sends its DNSSEC DS query for `cluster.local` to CoreDNS and returns SERVFAIL for every cluster name. With `local` forwarded, it stops at the parent zone and treats cluster names as unsigned, as 2.92 did. Public names are still validated. dnsmasq reads its config only at startup, so restart `deploy/vpn-gateway-pod-gateway-main` after changing this.
+
 pod-gateway is pinned to a `dev` digest in `values-pod-gateway.yaml`. Release `v1.13.0` only trusts KSK-2017, and the root DNSKEY set is signed by KSK-2024, so that image returns SERVFAIL for signed names. The same tag is injected into client init containers and sidecars. Image updater does not track this image, because `~v1` would replace the pin with `v1.13.0`.
 
 ```bash

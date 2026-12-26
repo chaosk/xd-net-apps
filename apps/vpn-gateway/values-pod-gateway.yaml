@@ -17,7 +17,10 @@ settings:
   VPN_INTERFACE: wg0
   VPN_BLOCK_OTHER_TRAFFIC: false
   VPN_LOCAL_CIDRS: "10.0.0.0/8 10.96.0.0/12 10.244.0.0/16 192.168.0.0/16 172.16.0.0/12"
-  DNS_LOCAL_CIDRS: "cluster.local svc"
+  # "local" works around dnsmasq 2.93: without it, the DNSSEC check sends a DS query for
+  # cluster.local to CoreDNS, gets ABANDONED and returns SERVFAIL for every cluster name.
+  # Forwarding the parent .local zone makes dnsmasq stop at "local has no DS" (INSECURE).
+  DNS_LOCAL_CIDRS: "cluster.local svc local"
   # Gluetun overwrites resolv.conf; pin CoreDNS so dnsmasq forwards cluster.local correctly.
   # ClusterIP of kube-dns/coredns (kubectl get svc -n kube-system -l k8s-app=kube-dns).
   DNS_LOCAL_SERVER: "10.96.0.10"
