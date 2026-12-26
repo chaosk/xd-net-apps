@@ -44,7 +44,7 @@ controllers:
         enabled: true
         image:
           repository: ghcr.io/qdm12/gluetun
-          tag: v3.41.3
+          tag: v3.41.4
         env:
           DNS_SERVER: "off"
           VPN_TYPE: wireguard
