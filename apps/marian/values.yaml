@@ -29,7 +29,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/chaosk/marian
-          tag: "0.15.1"
+          tag: "0.15.2"
           pullPolicy: IfNotPresent
         env:
           TZ: UTC
