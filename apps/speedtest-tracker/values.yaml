@@ -7,7 +7,7 @@ controllers:
       main:
         image:
           repository: lscr.io/linuxserver/speedtest-tracker
-          tag: v1.16.0-ls190
+          tag: v1.16.1-ls190
           pullPolicy: IfNotPresent
         env:
           TZ: UTC
