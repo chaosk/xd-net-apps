@@ -252,3 +252,13 @@ prometheus-node-exporter:
       memory: 64Mi
     limits:
       memory: 128Mi
+
+# Cilium replaces kube-proxy (kubeProxyReplacement=true), so there is nothing to scrape.
+kubeProxy:
+  enabled: false
+# Talos binds kube-scheduler and kube-controller-manager to 127.0.0.1, so their metrics
+# ports refuse connections from Prometheus. Re-enable after setting bind-address in Talos.
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
